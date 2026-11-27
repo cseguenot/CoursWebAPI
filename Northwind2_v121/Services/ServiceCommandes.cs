@@ -1,7 +1,6 @@
 ﻿using Northwind2_v121.Entities;
 using Northwind2_v121.Data;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 
 namespace Northwind2_v121.Services
