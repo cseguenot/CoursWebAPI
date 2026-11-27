@@ -13,7 +13,7 @@ namespace TestNorthwind
 		[TestInitialize]
 		public void InitialiserTest()
 		{
-			// Initialise un DbContext et le service mÈtier
+			// Initialise un DbContext et le service m√©tier
 			_service = new ServiceCommandes(new ContexteNorthwind(TestInit.ContextOptions));
 
 			// Initialise une nouvelle commande
@@ -52,27 +52,25 @@ namespace TestNorthwind
 		[DataRow(6, "VINET", 1)]
 		[DataRow(6, null, 67)]
 		[DataRow(null, "VINET", 5)]
-		public async Task ObtenirCommandes(int? idEmployÈ, string? idClient, int nbCommandes)
+		public async Task ObtenirCommandes(int? idEmploy√©, string? idClient, int nbCommandes)
 		{
-			List<Commande> cdes = await _service.ObtenirCommandes(idEmployÈ, idClient);
+			List<Commande> cdes = await _service.ObtenirCommandes(idEmploy√©, idClient);
 
 			Assert.AreEqual(nbCommandes, cdes.Count);
 		}
 
 		[TestMethod]
-		[ExpectedException(typeof(ValidationRulesException))]
 		public async Task AjouterCommandeTropAncienne()
 		{
 			_nouvelleCde.DateCommande = DateTime.Today.AddDays(-4);
-			await _service.AjouterCommande(_nouvelleCde);
+			await Assert.ThrowsExactlyAsync<ValidationRulesException>(() => _service.AjouterCommande(_nouvelleCde));
 		}
 
 		[TestMethod]
-		[ExpectedException(typeof(ValidationRulesException))]
-		public async Task AjouterCommandeAvecFraisTropElevÈs()
+		public async Task AjouterCommandeAvecFraisTropElev√©s()
 		{
 			_nouvelleCde.FraisLivraison = 3000m;
-			await _service.AjouterCommande(_nouvelleCde);
+			await Assert.ThrowsExactlyAsync<ValidationRulesException>(() => _service.AjouterCommande(_nouvelleCde));
 		}
 
 		[TestMethod]
@@ -81,15 +79,15 @@ namespace TestNorthwind
 			_nouvelleCde.Lignes.Add(_ligne);
 			await _service.AjouterCommande(_nouvelleCde);
 
-			// Si la commande a bien ÈtÈ ajoutÈe, son Id a ÈtÈ gÈnÈrÈ par la base
+			// Si la commande a bien √©t√© ajout√©e, son Id a √©t√© g√©n√©r√© par la base
 			Assert.IsTrue(_nouvelleCde.Id > 0);
 		}
 
 		[TestMethod]
 		public async Task ModifierCommandeAvecLigne()
 		{
-			// Initialise une commande dÈj‡ existante dans la base
-			// en modifiant certaines de ses propriÈtÈs
+			// Initialise une commande d√©j√† existante dans la base
+			// en modifiant certaines de ses propri√©t√©s
 			Commande cde = new Commande()
 			{
 				Id = 66,
@@ -112,11 +110,11 @@ namespace TestNorthwind
 				}
 			};
 
-			// Enregistre les modifications en base, puis rÈcupËre la commande modifiÈe
+			// Enregistre les modifications en base, puis r√©cup√®re la commande modifi√©e
 			await _service.ModifierCommande(cde);
 			Commande? cdeLue = await _service.ObtenirCommande(cde.Id);
 
-			// Pour comparer les 2 objets, on les sÈrialise en JSON
+			// Pour comparer les 2 objets, on les s√©rialise en JSON
 			string json1 = JsonSerializer.Serialize(cde, TestInit.JsonOptions);
 			string json2 = JsonSerializer.Serialize(cdeLue, TestInit.JsonOptions);
 

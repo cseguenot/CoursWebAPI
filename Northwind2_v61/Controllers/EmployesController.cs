@@ -120,7 +120,7 @@ namespace Northwind2_v61.Controllers
 			{
 				using Stream stream = fe.Photo.OpenReadStream();
 				emp.Photo = new byte[fe.Photo.Length];
-				await stream.ReadAsync(emp.Photo);
+				await stream.ReadExactlyAsync(emp.Photo);
 			}
 
 			// Récupère les données du fichier notes

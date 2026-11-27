@@ -16,8 +16,9 @@ namespace BlazorWasm.Backend.Controllers
 		public async Task<ActionResult<string?>> GetJetonEncodé()
 		{
 			UserTokenRequestParameters? p = null;
-			UserToken jeton = await HttpContext.GetUserAccessTokenAsync(p);
-			return jeton.AccessToken;
+			var résultat = await HttpContext.GetUserAccessTokenAsync(p);
+			if (!résultat.Succeeded) return Unauthorized();
+			return résultat.Token.AccessToken.ToString();
 		}
 
 		[HttpGet("DecodedToken")]
@@ -25,13 +26,15 @@ namespace BlazorWasm.Backend.Controllers
 		{
 			// Récupère le jeton d'accès de l'utilisateur courant
 			UserTokenRequestParameters? p = null;
-			UserToken jeton = await HttpContext.GetUserAccessTokenAsync(p);
+			var résultat = await HttpContext.GetUserAccessTokenAsync(p);
+			if (!résultat.Succeeded) return Unauthorized();
 
 			string jetonDécodé = string.Empty;
 			// Décode le jeton et renvoie le résultat sous forme de texte JSON indenté
-			if (!string.IsNullOrEmpty(jeton.AccessToken))
+			string jeton = résultat.Token.AccessToken.ToString();
+			if (!string.IsNullOrEmpty(jeton))
 			{
-				var jwt = new JwtSecurityToken(jeton.AccessToken);
+				var jwt = new JwtSecurityToken(jeton);
 				var doc = JsonDocument.Parse(jwt.Payload.SerializeToJson());
 				jetonDécodé = JsonSerializer.Serialize(doc, new JsonSerializerOptions { WriteIndented = true });
 			}

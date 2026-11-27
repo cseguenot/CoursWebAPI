@@ -1,0 +1,28 @@
+<Solution>
+  <Folder Name="/Éléments de solution/">
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="Backend/BlazorWasm.Backend.csproj" />
+  <Project Path="Frontend/BlazorWasm.Frontend.csproj" />
+  <Project Path="HoteIdentityServer/HoteIdentityServer.csproj" />
+  <Project Path="Northwind2_v107/Northwind2_v107.csproj" />
+  <Project Path="Northwind2_v111/Northwind2_v111.csproj" />
+  <Project Path="Northwind2_v121/Northwind2_v121.csproj" />
+  <Project Path="Northwind2_v142/Northwind2_v142.csproj" />
+  <Project Path="Northwind2_v144/Northwind2_v144.csproj" />
+  <Project Path="Northwind2_v151/Northwind2_v151.csproj" />
+  <Project Path="Northwind2_v155/Northwind2_v155.csproj" />
+  <Project Path="Northwind2_v34/Northwind2_v34.csproj" />
+  <Project Path="Northwind2_v36/Northwind2_v36.csproj" />
+  <Project Path="Northwind2_v44/Northwind2_v44.csproj" />
+  <Project Path="Northwind2_v53/Northwind2_v53.csproj" />
+  <Project Path="Northwind2_v57/Northwind2_v57.csproj" />
+  <Project Path="Northwind2_v61/Northwind2_v61.csproj" />
+  <Project Path="Northwind2_v64/Northwind2_v64.csproj" />
+  <Project Path="Northwind2_v72/Northwind2_v72.csproj" />
+  <Project Path="Northwind2_v73/Northwind2_v73.csproj" />
+  <Project Path="Northwind2_v91/Northwind2_v91.csproj" />
+  <Project Path="Shared/BlazorWasm.Shared.csproj" />
+  <Project Path="TestNorthwind/TestNorthwind.csproj" />
+  <Project Path="TestNorthwindWithServiceResult/TestNorthwindWithServiceResult.csproj" />
+</Solution>
